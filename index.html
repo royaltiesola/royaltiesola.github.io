@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,446 +6,145 @@
 <meta name="description" content="Raheem Olanrewaju - Full-Stack Software Developer building school management systems, web applications and digital solutions.">
 <meta name="theme-color" content="#071426">
 <title>Raheem Olanrewaju | Full-Stack Software Developer</title>
-
 <style>
-:root {
-  --bg:#071426;
-  --panel:#0d1e34;
-  --panel2:#102640;
-  --blue:#21b8f3;
-  --cyan:#42d6e8;
-  --white:#f4f8ff;
-  --muted:#a8b8cc;
-  --line:rgba(255,255,255,.10);
-}
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
-body {
-  font-family:Inter,Arial,sans-serif;
-  background:var(--bg);
-  color:var(--white);
-  line-height:1.7;
-}
-a {color:inherit;text-decoration:none}
-.container {width:min(1120px,90%);margin:auto}
-header {
-  position:sticky;top:0;z-index:100;
-  background:rgba(7,20,38,.94);
-  backdrop-filter:blur(15px);
-  border-bottom:1px solid var(--line);
-}
-nav {
-  min-height:74px;display:flex;
-  align-items:center;justify-content:space-between;
-  gap:20px;
-}
-.logo {font-size:21px;font-weight:800;letter-spacing:-1px}
-.logo span {color:var(--blue)}
-.nav-links {display:flex;gap:25px;align-items:center}
-.nav-links a {font-size:13px;color:var(--muted)}
-.nav-links a:hover {color:var(--cyan)}
-.menu-btn {display:none;background:none;color:white;border:0;font-size:25px}
-.hero {
-  padding:105px 0 90px;
-  background:
-  radial-gradient(ellipse at 85% 20%,rgba(0,155,255,.17),transparent 45%),
-  linear-gradient(120deg,#071426,#0b2039);
-}
-.hero-grid {
-  display:grid;grid-template-columns:1.5fr .8fr;
-  gap:55px;align-items:center;
-}
-.eyebrow {
-  color:var(--cyan);font-size:13px;
-  letter-spacing:2px;text-transform:uppercase;
-  font-weight:700;margin-bottom:18px;
-}
-h1 {font-size:clamp(38px,6vw,67px);line-height:1.1;letter-spacing:-2.5px}
-h1 span {color:var(--blue)}
-.hero p {color:var(--muted);font-size:17px;max-width:650px;margin:25px 0}
-.actions {display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
-.btn {
-  display:inline-block;padding:12px 22px;
-  border-radius:8px;font-weight:700;font-size:14px;
-  transition:.25s;
-}
-.primary {background:var(--blue);color:#031426}
-.primary:hover {background:var(--cyan);transform:translateY(-3px)}
-.secondary {border:1px solid var(--line);color:var(--white)}
-.secondary:hover {border-color:var(--blue);transform:translateY(-3px)}
-.hero-card {
-  border:1px solid rgba(50,190,255,.25);
-  background:linear-gradient(145deg,#102943,#0b192b);
-  border-radius:22px;padding:32px;
-  box-shadow:0 25px 65px rgba(0,0,0,.3);
-}
-.code-icon {
-  width:72px;height:72px;border-radius:18px;
-  display:grid;place-items:center;
-  color:var(--cyan);font-size:32px;
-  background:rgba(33,184,243,.12);
-  border:1px solid rgba(33,184,243,.3);
-  margin-bottom:22px;
-}
-.hero-card h3 {font-size:21px;margin-bottom:8px}
-.hero-card p {font-size:14px;margin:0}
-.mini-stats {
-  display:grid;grid-template-columns:repeat(2,1fr);
-  gap:12px;margin-top:24px;
-}
-.stat {
-  background:rgba(255,255,255,.045);
-  padding:13px;border-radius:10px;
-}
-.stat strong {display:block;color:var(--cyan);font-size:20px}
-.stat small {color:var(--muted);font-size:11px}
-section {padding:85px 0}
-.section-title {margin-bottom:38px}
-.section-title .eyebrow {margin-bottom:8px}
-h2 {font-size:clamp(28px,4vw,39px);letter-spacing:-1px}
-.section-title p {color:var(--muted);margin-top:10px;max-width:650px}
-.about-grid {
-  display:grid;grid-template-columns:1.2fr .8fr;gap:45px;
-}
-.about-copy p {color:var(--muted);margin-bottom:17px}
-.info-card {
-  padding:26px;border-radius:15px;
-  border:1px solid var(--line);background:var(--panel);
-}
-.info-row {padding:13px 0;border-bottom:1px solid var(--line)}
-.info-row:last-child {border:0}
-.info-row span {color:var(--muted);font-size:12px;display:block}
-.info-row strong {font-size:14px}
-.skills {background:#09192d}
-.skill-grid {
-  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
-}
-.skill {
-  padding:19px;background:var(--panel);
-  border:1px solid var(--line);border-radius:11px;
-  font-weight:600;font-size:14px;
-  transition:.25s;
-}
-.skill:hover {border-color:var(--blue);transform:translateY(-4px)}
-.skill small {display:block;color:var(--muted);font-weight:400;margin-top:4px}
-.projects-grid {
-  display:grid;grid-template-columns:repeat(2,1fr);gap:22px;
-}
-.project {
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:15px;padding:27px;transition:.25s;
-}
-.project:hover {border-color:var(--blue);transform:translateY(-5px)}
-.project-icon {
-  width:49px;height:49px;border-radius:12px;
-  display:grid;place-items:center;
-  background:rgba(33,184,243,.12);
-  color:var(--cyan);font-size:22px;margin-bottom:18px;
-}
-.project h3 {font-size:19px;margin-bottom:10px}
-.project p {font-size:14px;color:var(--muted);margin-bottom:17px}
-.tags {display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
-.tag {
-  padding:5px 10px;border-radius:20px;
-  background:rgba(33,184,243,.1);
-  color:#85ddf7;font-size:11px;
-}
-.project-link {color:var(--cyan);font-size:13px;font-weight:700}
-.timeline {border-left:2px solid rgba(33,184,243,.4);padding-left:28px;margin-left:9px}
-.timeline-item {position:relative;margin-bottom:30px}
-.timeline-item:before {
-  content:"";position:absolute;left:-36px;top:7px;
-  width:13px;height:13px;border-radius:50%;
-  background:var(--blue);box-shadow:0 0 15px var(--blue);
-}
-.timeline-item h3 {font-size:18px}
-.timeline-item .date {color:var(--cyan);font-size:12px;font-weight:700}
-.timeline-item p {color:var(--muted);font-size:14px;margin-top:8px}
-.contact {background:linear-gradient(120deg,#0b2039,#0a1a30)}
-.contact-box {
-  text-align:center;max-width:750px;margin:auto;
-  padding:48px 25px;border:1px solid rgba(33,184,243,.2);
-  border-radius:20px;background:rgba(255,255,255,.025);
-}
-.contact-box p {color:var(--muted);margin:15px auto 25px;max-width:550px}
-footer {
-  border-top:1px solid var(--line);
-  padding:27px 0;text-align:center;
-  color:var(--muted);font-size:12px;
-}
-footer strong {color:var(--cyan)}
-@media(max-width:800px) {
-  .hero-grid,.about-grid {grid-template-columns:1fr}
-  .hero {padding:75px 0}
-  .skill-grid {grid-template-columns:repeat(2,1fr)}
-  .nav-links {
-    display:none;position:absolute;top:74px;left:0;right:0;
-    background:#0b1c31;padding:20px 5%;
-    flex-direction:column;align-items:flex-start;
-    border-bottom:1px solid var(--line);
-  }
-  .nav-links.open {display:flex}
-  .menu-btn {display:block}
-}
-@media(max-width:520px) {
-  .projects-grid {grid-template-columns:1fr}
-  .skill-grid {grid-template-columns:1fr 1fr}
-  section {padding:65px 0}
-  .hero-card {padding:23px}
-}
+:root{--bg:#071426;--panel:#0d1e34;--panel2:#102640;--blue:#21b8f3;--cyan:#42d6e8;--white:#f4f8ff;--muted:#a8b8cc;--line:rgba(255,255,255,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--white);line-height:1.7}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,90%);margin:auto}
+header{position:sticky;top:0;z-index:100;background:rgba(7,20,38,.94);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:21px;font-weight:800;letter-spacing:-1px}.logo span{color:var(--blue)}
+.nav-links{display:flex;gap:25px;align-items:center}.nav-links a{font-size:13px;color:var(--muted)}.nav-links a:hover{color:var(--cyan)}
+.menu-btn{display:none;background:none;color:white;border:0;font-size:25px}
+.hero{padding:105px 0 90px;background:radial-gradient(ellipse at 85% 20%,rgba(0,155,255,.17),transparent 45%),linear-gradient(120deg,#071426,#0b2039)}
+.hero-grid{display:grid;grid-template-columns:1.5fr .8fr;gap:55px;align-items:center}
+.eyebrow{color:var(--cyan);font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:18px}
+h1{font-size:clamp(38px,6vw,67px);line-height:1.1;letter-spacing:-2.5px}h1 span{color:var(--blue)}
+.hero p{color:var(--muted);font-size:17px;max-width:650px;margin:25px 0}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:700;font-size:14px;transition:.25s}
+.primary{background:var(--blue);color:#031426}.primary:hover{background:var(--cyan);transform:translateY(-3px)}
+.secondary{border:1px solid var(--line);color:var(--white)}.secondary:hover{border-color:var(--blue);transform:translateY(-3px)}
+.hero-card{border:1px solid rgba(50,190,255,.25);background:linear-gradient(145deg,#102943,#0b192b);border-radius:22px;padding:32px;box-shadow:0 25px 65px rgba(0,0,0,.3)}
+.code-icon{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;color:var(--cyan);font-size:32px;background:rgba(33,184,243,.12);border:1px solid rgba(33,184,243,.3);margin-bottom:22px}
+.hero-card h3{font-size:21px;margin-bottom:8px}.hero-card p{font-size:14px;margin:0}
+.mini-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+.stat{background:rgba(255,255,255,.045);padding:13px;border-radius:10px}.stat strong{display:block;color:var(--cyan);font-size:20px}.stat small{color:var(--muted);font-size:11px}
+section{padding:85px 0}.section-title{margin-bottom:38px}.section-title .eyebrow{margin-bottom:8px}
+h2{font-size:clamp(28px,4vw,39px);letter-spacing:-1px}.section-title p{color:var(--muted);margin-top:10px;max-width:650px}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:45px}.about-copy p{color:var(--muted);margin-bottom:17px}
+.info-card{padding:26px;border-radius:15px;border:1px solid var(--line);background:var(--panel)}
+.info-row{padding:13px 0;border-bottom:1px solid var(--line)}.info-row:last-child{border:0}
+.info-row span{color:var(--muted);font-size:12px;display:block}.info-row strong{font-size:14px}
+.skills{background:#09192d}.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.skill{padding:19px;background:var(--panel);border:1px solid var(--line);border-radius:11px;font-weight:600;font-size:14px;transition:.25s}
+.skill:hover{border-color:var(--blue);transform:translateY(-4px)}.skill small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.project{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:27px;transition:.25s}
+.project:hover{border-color:var(--blue);transform:translateY(-5px)}
+.project-icon{width:49px;height:49px;border-radius:12px;display:grid;place-items:center;background:rgba(33,184,243,.12);color:var(--cyan);font-size:22px;margin-bottom:18px}
+.project h3{font-size:19px;margin-bottom:10px}.project p{font-size:14px;color:var(--muted);margin-bottom:17px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}.tag{padding:5px 10px;border-radius:20px;background:rgba(33,184,243,.1);color:#85ddf7;font-size:11px}
+.project-link{color:var(--cyan);font-size:13px;font-weight:700}
+.gallery-wrap{margin-top:68px}.gallery-intro{margin-bottom:25px}.gallery-intro p{color:var(--muted);margin-top:8px;max-width:720px}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.shot-card{overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:15px;transition:.25s}
+.shot-card:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 16px 35px rgba(0,0,0,.22)}
+.shot-image{display:block;background:#eaf0f8;overflow:hidden;aspect-ratio:16/9}
+.shot-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+.shot-card:hover .shot-image img{transform:scale(1.025)}
+.shot-caption{padding:18px 20px 20px}.shot-caption h3{font-size:16px;margin-bottom:5px}
+.shot-caption p{font-size:13px;color:var(--muted);line-height:1.55}
+.gallery-note{font-size:12px;color:#8ea4bd;margin-top:18px}
+.timeline{border-left:2px solid rgba(33,184,243,.4);padding-left:28px;margin-left:9px}
+.timeline-item{position:relative;margin-bottom:30px}.timeline-item:before{content:"";position:absolute;left:-36px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--blue);box-shadow:0 0 15px var(--blue)}
+.timeline-item h3{font-size:18px}.timeline-item .date{color:var(--cyan);font-size:12px;font-weight:700}.timeline-item p{color:var(--muted);font-size:14px;margin-top:8px}
+.contact{background:linear-gradient(120deg,#0b2039,#0a1a30)}
+.contact-box{text-align:center;max-width:750px;margin:auto;padding:48px 25px;border:1px solid rgba(33,184,243,.2);border-radius:20px;background:rgba(255,255,255,.025)}
+.contact-box p{color:var(--muted);margin:15px auto 25px;max-width:550px}
+footer{border-top:1px solid var(--line);padding:27px 0;text-align:center;color:var(--muted);font-size:12px}footer strong{color:var(--cyan)}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:28px;z-index:500}
+.lightbox.open{display:flex}.lightbox img{max-width:min(1200px,96vw);max-height:88vh;object-fit:contain;border-radius:10px}
+.lightbox button{position:absolute;top:18px;right:24px;border:1px solid #789;color:white;background:#102640;border-radius:50%;width:42px;height:42px;font-size:25px;cursor:pointer}
+@media(max-width:800px){.hero-grid,.about-grid{grid-template-columns:1fr}.hero{padding:75px 0}.skill-grid{grid-template-columns:repeat(2,1fr)}.nav-links{display:none;position:absolute;top:74px;left:0;right:0;background:#0b1c31;padding:20px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.menu-btn{display:block}}
+@media(max-width:600px){.projects-grid,.gallery-grid{grid-template-columns:1fr}.skill-grid{grid-template-columns:1fr 1fr}section{padding:65px 0}.hero-card{padding:23px}.shot-image{aspect-ratio:4/3}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="container">
-    <nav>
-      <a class="logo" href="#home">RAHEEM<span>.</span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
-      <div class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
-  </div>
-</header>
-
+<header><div class="container"><nav>
+<a class="logo" href="#home">RAHEEM<span>.</span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+<div class="nav-links" id="navLinks"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+</nav></div></header>
 <main>
-<section class="hero" id="home">
-  <div class="container hero-grid">
-    <div>
-      <div class="eyebrow">Software Developer · Electrical Engineer</div>
-      <h1>Building Digital<br><span>Solutions That Work.</span></h1>
-      <p>
-        Hello, I'm <strong>Raheem Olanrewaju</strong>, a Full-Stack Software Developer
-        focused on building practical web applications, school management
-        platforms and digital solutions for businesses and organisations.
-      </p>
-      <div class="actions">
-        <a class="btn primary" href="#projects">Explore My Projects</a>
-        <a class="btn secondary" href="#contact">Let's Work Together</a>
-      </div>
-    </div>
-    <div class="hero-card">
-      <div class="code-icon">&lt;/&gt;</div>
-      <h3>Full-Stack Development</h3>
-      <p>Turning ideas into functional, accessible and user-friendly digital products.</p>
-      <div class="mini-stats">
-        <div class="stat"><strong>PHP</strong><small>Backend</small></div>
-        <div class="stat"><strong>MySQL</strong><small>Database</small></div>
-        <div class="stat"><strong>JS</strong><small>Interactivity</small></div>
-        <div class="stat"><strong>HTML/CSS</strong><small>Frontend</small></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow">Get to know me</div>
-      <h2>About Me</h2>
-      <p>A blend of software development, engineering and business experience.</p>
-    </div>
-    <div class="about-grid">
-      <div class="about-copy">
-        <p>
-          I am a Software Developer and Electrical Engineer passionate about
-          creating technology that solves real-world problems. My primary focus
-          is developing web applications using PHP, MySQL, JavaScript, HTML and CSS.
-        </p>
-        <p>
-          My development work focuses particularly on educational technology.
-          I build school websites and digital platforms that bring together
-          online payments, computer-based examinations, student result checking
-          and digital attendance.
-        </p>
-        <p>
-          My professional experience also includes working as a Customer Service
-          Officer at Ecobank Nigeria, serving as a Data Officer with responsibility
-          for MIS and loan-related records at Grace and Mercy Household Improvement
-          Initiative, and completing industrial training at IBEDC.
-        </p>
-        <p>
-          I enjoy translating organisational needs into practical digital
-          solutions and continuously improving my software development skills.
-        </p>
-      </div>
-      <div class="info-card">
-        <div class="info-row"><span>Professional identity</span><strong>Full-Stack Software Developer</strong></div>
-        <div class="info-row"><span>Location</span><strong>Nigeria</strong></div>
-        <div class="info-row"><span>Backend technology</span><strong>PHP</strong></div>
-        <div class="info-row"><span>Database</span><strong>MySQL</strong></div>
-        <div class="info-row"><span>Frontend</span><strong>JavaScript, HTML, CSS</strong></div>
-        <div class="info-row"><span>Current organisation</span><strong>Ecobank Nigeria</strong></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="skills" id="skills">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow">What I work with</div>
-      <h2>Technical Skills</h2>
-      <p>Technologies and development areas I use in building digital solutions.</p>
-    </div>
-    <div class="skill-grid">
-      <div class="skill">PHP<small>Server-side development</small></div>
-      <div class="skill">MySQL<small>Relational databases</small></div>
-      <div class="skill">JavaScript<small>Interactive functionality</small></div>
-      <div class="skill">HTML5<small>Web structure</small></div>
-      <div class="skill">CSS3<small>Responsive interfaces</small></div>
-      <div class="skill">Web Development<small>Website creation</small></div>
-      <div class="skill">Database Management<small>Data organisation</small></div>
-      <div class="skill">School Platforms<small>Educational technology</small></div>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow">Selected work</div>
-      <h2>Featured Projects</h2>
-      <p>Practical digital solutions developed for institutional and organisational needs.</p>
-    </div>
-    <div class="projects-grid">
-      <article class="project">
-        <div class="project-icon">🏫</div>
-        <h3>SJCMS School Digital Platform</h3>
-        <p>
-          A school website and digital platform supporting online school
-          information and services, with student and administrative features.
-        </p>
-        <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div>
-        <a class="project-link" href="https://sjcmschool.com/" target="_blank" rel="noopener">Visit Live Website ↗</a>
-      </article>
-      <article class="project">
-        <div class="project-icon">📝</div>
-        <h3>Computer-Based Testing</h3>
-        <p>
-          An online examination solution designed to support computer-based
-          tests and digital assessment for students.
-        </p>
-        <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">CBT</span></div>
-        <span class="project-link">Part of school platform development</span>
-      </article>
-      <article class="project">
-        <div class="project-icon">🎓</div>
-        <h3>Student Result Checker</h3>
-        <p>
-          A digital result access solution using scratch-card PIN authentication
-          to help students check their academic results online.
-        </p>
-        <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Result Management</span></div>
-        <span class="project-link">Part of school platform development</span>
-      </article>
-      <article class="project">
-        <div class="project-icon">📲</div>
-        <h3>Digital Attendance System</h3>
-        <p>
-          An attendance solution that records student arrival and departure
-          and notifies parents of attendance events.
-        </p>
-        <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Notifications</span></div>
-        <span class="project-link">Part of school platform development</span>
-      </article>
-      <article class="project">
-        <div class="project-icon">💳</div>
-        <h3>Online Payment Integration</h3>
-        <p>
-          Online payment functionality for school-related transactions,
-          supporting convenient digital payment workflows.
-        </p>
-        <div class="tags"><span class="tag">PHP</span><span class="tag">Payment Integration</span></div>
-        <span class="project-link">Part of school platform development</span>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="experience" class="skills">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow">Professional journey</div>
-      <h2>Experience</h2>
-      <p>Professional experience across banking, data management and engineering.</p>
-    </div>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="date">2025 – PRESENT</div>
-        <h3>Customer Service Officer · Ecobank Nigeria</h3>
-        <p>
-          Customer support, complaint resolution and banking service assistance.
-          Also provides relief teller support to branch cash operations when required.
-        </p>
-      </div>
-      <div class="timeline-item">
-        <div class="date">2021 – 2023</div>
-        <h3>Data Officer · Grace and Mercy Household Improvement Initiative</h3>
-        <p>
-          Managed organisational data, Management Information System activities
-          and digital records relating to loan administration and disbursement.
-        </p>
-      </div>
-      <div class="timeline-item">
-        <div class="date">2018 – 2019</div>
-        <h3>Industrial Training · IBEDC</h3>
-        <p>
-          Completed a one-year industrial training programme in an electricity
-          distribution environment.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="container">
-    <div class="contact-box">
-      <div class="eyebrow">Have a project in mind?</div>
-      <h2>Let's Build Something Valuable.</h2>
-      <p>
-        I welcome opportunities to collaborate with schools, businesses,
-        organisations, technology teams and professionals seeking practical
-        web development solutions.
-      </p>
-      <div class="actions" style="justify-content:center">
-        <a class="btn primary" href="https://sjcmschool.com/" target="_blank" rel="noopener">View My Work</a>
-        <a class="btn secondary" href="https://www.linkedin.com/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="hero" id="home"><div class="container hero-grid"><div>
+<div class="eyebrow">Software Developer · Electrical Engineer</div>
+<h1>Building Digital<br><span>Solutions That Work.</span></h1>
+<p>Hello, I'm <strong>Raheem Olanrewaju</strong>, a Full-Stack Software Developer focused on building practical web applications, school management platforms and digital solutions for businesses and organisations.</p>
+<div class="actions"><a class="btn primary" href="#projects">Explore My Projects</a><a class="btn secondary" href="#contact">Let's Work Together</a></div>
+</div><div class="hero-card"><div class="code-icon">&lt;/&gt;</div><h3>Full-Stack Development</h3><p>Turning ideas into functional, accessible and user-friendly digital products.</p>
+<div class="mini-stats"><div class="stat"><strong>PHP</strong><small>Backend</small></div><div class="stat"><strong>MySQL</strong><small>Database</small></div><div class="stat"><strong>JS</strong><small>Interactivity</small></div><div class="stat"><strong>HTML/CSS</strong><small>Frontend</small></div></div></div>
+</div></section>
+<section id="about"><div class="container"><div class="section-title"><div class="eyebrow">Get to know me</div><h2>About Me</h2><p>A blend of software development, engineering and business experience.</p></div>
+<div class="about-grid"><div class="about-copy">
+<p>I am a Software Developer and Electrical Engineer passionate about creating technology that solves real-world problems. My primary focus is developing web applications using PHP, MySQL, JavaScript, HTML and CSS.</p>
+<p>My development work focuses particularly on educational technology. I build school websites and digital platforms that bring together online payments, computer-based examinations, student result checking and digital attendance.</p>
+<p>My professional experience also includes working as a Customer Service Officer at Ecobank Nigeria, serving as a Data Officer with responsibility for MIS and loan-related records at Grace and Mercy Household Improvement Initiative, and completing industrial training at IBEDC.</p>
+<p>I enjoy translating organisational needs into practical digital solutions and continuously improving my software development skills.</p>
+</div><div class="info-card">
+<div class="info-row"><span>Professional identity</span><strong>Full-Stack Software Developer</strong></div><div class="info-row"><span>Location</span><strong>Nigeria</strong></div><div class="info-row"><span>Backend technology</span><strong>PHP</strong></div><div class="info-row"><span>Database</span><strong>MySQL</strong></div><div class="info-row"><span>Frontend</span><strong>JavaScript, HTML, CSS</strong></div><div class="info-row"><span>Current organisation</span><strong>Ecobank Nigeria</strong></div>
+</div></div></div></section>
+<section class="skills" id="skills"><div class="container"><div class="section-title"><div class="eyebrow">What I work with</div><h2>Technical Skills</h2><p>Technologies and development areas I use in building digital solutions.</p></div>
+<div class="skill-grid"><div class="skill">PHP<small>Server-side development</small></div><div class="skill">MySQL<small>Relational databases</small></div><div class="skill">JavaScript<small>Interactive functionality</small></div><div class="skill">HTML5<small>Web structure</small></div><div class="skill">CSS3<small>Responsive interfaces</small></div><div class="skill">Web Development<small>Website creation</small></div><div class="skill">Database Management<small>Data organisation</small></div><div class="skill">School Platforms<small>Educational technology</small></div></div></div></section>
+<section id="projects"><div class="container">
+<div class="section-title"><div class="eyebrow">Selected work</div><h2>Featured Projects</h2><p>Practical digital solutions developed for institutional and organisational needs.</p></div>
+<div class="projects-grid">
+<article class="project"><div class="project-icon">🏫</div><h3>SJCMS School Digital Platform</h3><p>A school website and digital platform supporting online school information and services, with student and administrative features.</p><div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span></div><a class="project-link" href="https://sjcmschool.com/" target="_blank" rel="noopener">Visit Live Website ↗</a></article>
+<article class="project"><div class="project-icon">📝</div><h3>Computer-Based Testing</h3><p>An online examination solution designed to support computer-based tests and digital assessment for students.</p><div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">CBT</span></div><span class="project-link">Part of school platform development</span></article>
+<article class="project"><div class="project-icon">🎓</div><h3>Student Result Checker</h3><p>A digital result access solution using scratch-card PIN authentication to help students check their academic results online.</p><div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Result Management</span></div><span class="project-link">Part of school platform development</span></article>
+<article class="project"><div class="project-icon">📲</div><h3>Digital Attendance System</h3><p>An attendance solution that records student arrival and departure and notifies parents of attendance events.</p><div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Notifications</span></div><span class="project-link">Part of school platform development</span></article>
+<article class="project"><div class="project-icon">💳</div><h3>Online Payment Integration</h3><p>Online payment functionality for school-related transactions, supporting convenient digital payment workflows.</p><div class="tags"><span class="tag">PHP</span><span class="tag">Payment Integration</span></div><span class="project-link">Part of school platform development</span></article>
+</div>
+<div class="gallery-wrap"><div class="gallery-intro"><div class="eyebrow">Platform walkthrough</div><h2>Inside the SJCMS Platform</h2><p>A visual tour of the school portal, dedicated user workspaces, examination tools, finance views, administration dashboard, student progression and attendance system. Select any screenshot to view it larger.</p></div>
+<div class="gallery-grid">
+<article class="shot-card"><a class="shot-image" href="assets/01-school-portal-gateway.webp" data-lightbox><img src="assets/01-school-portal-gateway.webp" alt="SJCMS school portal gateway showing administrator, teacher and student workspaces" loading="lazy"></a><div class="shot-caption"><h3>01 · School Portal Gateway</h3><p>The central entry point connecting administrators, teachers and students to their dedicated workspaces.</p></div></article>
+<article class="shot-card"><a class="shot-image" href="assets/02-teacher-portal-login.png" data-lightbox><img src="assets/02-teacher-portal-login.png" alt="SJCMS secure teacher portal login screen" loading="lazy"></a><div class="shot-caption"><h3>02 · Teacher Portal</h3><p>A dedicated teacher workspace for classes, assessments and result administration.</p></div></article>
+<article class="shot-card"><a class="shot-image" href="assets/03-student-portal-login.webp" data-lightbox><img src="assets/03-student-portal-login.webp" alt="SJCMS student portal login screen" loading="lazy"></a><div class="shot-caption"><h3>03 · Student Portal</h3><p>Secure student sign-in for examinations, academic resources and student services.</p></div></article>
+<article class="shot-card"><a class="shot-image" href="assets/04-student-dashboard.webp" data-lightbox><img src="assets/04-student-dashboard.webp" alt="SJCMS student dashboard and school fee payment area with personal details obscured" loading="lazy"></a><div class="shot-caption"><h3>04 · Student Dashboard & Fees</h3><p>A student dashboard bringing together profile access and school-fee payment information.</p></div></article>
+<article class="shot-card"><a class="shot-image" href="assets/05-finance-dashboard.webp" data-lightbox><img src="assets/05-finance-dashboard.webp" alt="SJCMS finance dashboard with identifying and account details obscured" loading="lazy"></a><div class="shot-caption"><h3>05 · School Finance Dashboard</h3><p>A finance view for fee summaries, payment verification and outstanding balances.</p></div></article>
+<article class="shot-card"><a class="shot-image" href="assets/06-teacher-dashboard.webp" data-lightbox><img src="assets/06-teacher-dashboard.webp" alt="SJCMS teacher dashboard showing examination and result tools" loading="lazy"></a><div class="shot-caption"><h3>06 · Teacher Dashboard</h3><p>Teacher tools for examination creation, result uploads, class assignments and announcements.</p></div></article>
+<article class="shot-card"><a class="shot-image" href="assets/07-assessment-management.webp" data-lightbox><img src="assets/07-assessment-management.webp" alt="SJCMS assessment management table showing tests and examinations" loading="lazy"></a><div class="shot-caption"><h3>07 · Assessment Management</h3><p>An assessment workspace for managing examinations, question counts, schedules and publication.</p></div></article>
+<article class="shot-card"><a class="shot-image" href="assets/08-school-intelligence-dashboard.webp" data-lightbox><img src="assets/08-school-intelligence-dashboard.webp" alt="SJCMS school intelligence administrative dashboard" loading="lazy"></a><div class="shot-caption"><h3>08 · School Intelligence Dashboard</h3><p>An administrative overview of school operations, users, academic activity and attendance indicators.</p></div></article>
+<article class="shot-card"><a class="shot-image" href="assets/09-student-progression.webp" data-lightbox><img src="assets/09-student-progression.webp" alt="SJCMS student progression and promotion management interface" loading="lazy"></a><div class="shot-caption"><h3>09 · Student Progression</h3><p>Tools for class promotion, individual student movement and alumni record management.</p></div></article>
+<article class="shot-card"><a class="shot-image" href="assets/10-attendance-management-login.webp" data-lightbox><img src="assets/10-attendance-management-login.webp" alt="SJCMS digital attendance management staff login screen" loading="lazy"></a><div class="shot-caption"><h3>10 · Digital Attendance System</h3><p>A staff-facing attendance portal supporting student identity and attendance workflows.</p></div></article>
+</div>
+<p class="gallery-note">Privacy note: personal student identifiers, portrait and bank-account details have been obscured in the screenshots used in this public portfolio.</p>
+</div></div></section>
+<section id="experience" class="skills"><div class="container"><div class="section-title"><div class="eyebrow">Professional journey</div><h2>Experience</h2><p>Professional experience across banking, data management and engineering.</p></div>
+<div class="timeline">
+<div class="timeline-item"><div class="date">2025 – PRESENT</div><h3>Customer Service Officer · Ecobank Nigeria</h3><p>Customer support, complaint resolution and banking service assistance. Also provides relief teller support to branch cash operations when required.</p></div>
+<div class="timeline-item"><div class="date">2021 – 2023</div><h3>Data Officer · Grace and Mercy Household Improvement Initiative</h3><p>Managed organisational data, Management Information System activities and digital records relating to loan administration and disbursement.</p></div>
+<div class="timeline-item"><div class="date">2018 – 2019</div><h3>Industrial Training · IBEDC</h3><p>Completed a one-year industrial training programme in an electricity distribution environment.</p></div>
+</div></div></section>
+<section class="contact" id="contact"><div class="container"><div class="contact-box"><div class="eyebrow">Have a project in mind?</div><h2>Let's Build Something Valuable.</h2><p>I welcome opportunities to collaborate with schools, businesses, organisations, technology teams and professionals seeking practical web development solutions.</p>
+<div class="actions" style="justify-content:center"><a class="btn primary" href="https://sjcmschool.com/" target="_blank" rel="noopener">View My Work</a><a class="btn secondary" href="https://www.linkedin.com/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+</div></div></section>
 </main>
-
-<footer>
-  <div class="container">
-    © <span id="year"></span> <strong>Raheem Olanrewaju</strong>.
-    Built with purpose and passion for technology.
-  </div>
-</footer>
-
+<footer><div class="container">© <span id="year"></span> <strong>Raheem Olanrewaju</strong>. Built with purpose and passion for technology.</div></footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview"><button type="button" id="closeLightbox" aria-label="Close image preview">×</button><img id="lightboxImage" src="" alt="Expanded SJCMS platform screenshot"></div>
 <script>
-document.getElementById("year").textContent = new Date().getFullYear();
-
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => navLinks.classList.remove("open"));
-});
+document.getElementById("year").textContent=new Date().getFullYear();
+const menuBtn=document.getElementById("menuBtn"),navLinks=document.getElementById("navLinks");
+menuBtn.addEventListener("click",()=>navLinks.classList.toggle("open"));
+document.querySelectorAll(".nav-links a").forEach(link=>link.addEventListener("click",()=>navLinks.classList.remove("open")));
+const lightbox=document.getElementById("lightbox"),lightboxImage=document.getElementById("lightboxImage");
+document.querySelectorAll("[data-lightbox]").forEach(link=>link.addEventListener("click",event=>{event.preventDefault();lightboxImage.src=link.href;lightbox.classList.add("open");}));
+function closeLightbox(){lightbox.classList.remove("open");lightboxImage.src="";}
+document.getElementById("closeLightbox").addEventListener("click",closeLightbox);
+lightbox.addEventListener("click",event=>{if(event.target===lightbox)closeLightbox();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeLightbox();});
 </script>
-
 </body>
 </html>
